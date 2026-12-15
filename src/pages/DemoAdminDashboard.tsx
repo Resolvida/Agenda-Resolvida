@@ -3,12 +3,13 @@ import { Navigate, useParams } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import AdminDashboard from './AdminDashboard';
 import { useSaas } from '@/contexts/SaasContext';
+import { isDemoTenant } from '@/lib/demo';
 
 const DemoAdminDashboard = () => {
   const { slug } = useParams<{ slug: string }>();
   const { tenants, currentTenant, setCurrentTenant } = useSaas();
   const demoTenant = tenants.find((tenant) =>
-    tenant.id.startsWith('tenant-') && tenant.slug === slug
+    isDemoTenant(tenant) && tenant.slug === slug
   );
 
   useEffect(() => {

@@ -28,6 +28,7 @@ import {
 import type { AuthUser } from '@/contexts/AuthContext';
 import type { Tenant } from '@/types/saas';
 import { cn } from '@/lib/utils';
+import { isDemoTenant } from '@/lib/demo';
 
 type AdminHeaderProps = {
   tenants: Tenant[];
@@ -105,7 +106,7 @@ export const AdminHeader = ({
           </SelectTrigger>
           <SelectContent>
             {tenants
-              .filter((t) => demoMode ? t.id.startsWith('tenant-') : user?.ownedTenantIds.includes(t.id))
+              .filter((t) => demoMode ? isDemoTenant(t) : user?.ownedTenantIds.includes(t.id))
               .map((t) => (
                 <SelectItem key={t.id} value={t.id} className="text-xs">
                   {t.name}

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useSaas } from '@/contexts/SaasContext';
-import { useAuth } from '@/contexts/AuthContext';
+import { isDemoTenant } from '@/lib/demo';
 
 /**
  * DemoBar — barra flutuante apenas para navegação entre as páginas PÚBLICAS de demo.
@@ -23,7 +23,6 @@ export const DemoBar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { tenants, setCurrentTenant } = useSaas();
-  const { isAuthenticated } = useAuth();
   const [isExpanded, setIsExpanded] = useState(true);
   const [isDismissed, setIsDismissed] = useState(false);
   const searchParams = new URLSearchParams(location.search);
@@ -31,8 +30,9 @@ export const DemoBar = () => {
 
   const isDemoBooking = tenants.some(
     (tenant) =>
-      location.pathname === `/${tenant.slug}` ||
-      location.pathname === `/agendar/${tenant.slug}`,
+      isDemoTenant(tenant) &&
+      (location.pathname === `/${tenant.slug}` ||
+        location.pathname === `/agendar/${tenant.slug}`),
   );
   if (!isDemoBooking) return null;
   if (isDismissed) return null;

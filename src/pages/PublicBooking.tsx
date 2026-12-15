@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useSaas } from '@/contexts/SaasContext';
+import { isDemoTenant } from '@/lib/demo';
 import { SiteStyle } from '@/types/saas';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -189,7 +190,7 @@ export const PublicBooking = () => {
       return;
     }
 
-    if (localTenant?.id.startsWith('tenant-')) {
+    if (localTenant && isDemoTenant(localTenant)) {
       setRemoteWorkspace(null);
       setRemotePageError(false);
       setRemotePageLoading(false);
