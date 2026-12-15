@@ -75,7 +75,7 @@ export const AdminHeader = ({
   const statusDot = isBlockedSubscription && !demoMode ? 'bg-destructive' : 'bg-emerald-500';
 
   const statusBadge = (
-    <Badge variant="outline" className={cn('gap-1.5 py-1 text-[11px] font-semibold', statusClass)}>
+    <Badge variant="outline" className={cn('shrink-0 gap-1.5 whitespace-nowrap py-1 text-[11px] font-semibold', statusClass)}>
       <span className={cn('h-1.5 w-1.5 rounded-full', statusDot)} aria-hidden="true" />
       {statusLabel}
     </Badge>
@@ -114,16 +114,14 @@ export const AdminHeader = ({
           </SelectContent>
         </Select>
 
-        <span className="sm:hidden">{statusBadge}</span>
-
-        <div className="ml-auto hidden items-center gap-1.5 md:flex">
-          {statusBadge}
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
+          <span className="hidden shrink-0 md:inline-flex">{statusBadge}</span>
 
           <Button
             size="icon"
             variant="ghost"
             onClick={onToggleTheme}
-            className="h-9 w-9"
+            className="hidden h-9 w-9 xl:inline-flex"
             aria-label={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
             title={theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'}
           >
@@ -131,7 +129,7 @@ export const AdminHeader = ({
           </Button>
 
           {user && (
-            <span className="inline-flex items-center gap-1.5 px-1 text-xs font-medium text-admin-muted">
+            <span className="hidden items-center gap-1.5 px-1 text-xs font-medium text-admin-muted xl:inline-flex">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-admin-accent/15 text-[10px] font-semibold text-admin-accent">
                 {user.name.charAt(0).toUpperCase()}
               </span>
@@ -139,7 +137,19 @@ export const AdminHeader = ({
             </span>
           )}
 
-          <Button size="sm" variant="ghost" asChild className="h-9 text-xs">
+          <Button size="icon" variant="ghost" asChild className="hidden h-9 w-9 md:inline-flex lg:hidden">
+            <Link
+              to={`/${currentTenant.slug}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Ver agendamento"
+              title="Ver agendamento"
+            >
+              <ExternalLink className="h-4 w-4" />
+            </Link>
+          </Button>
+
+          <Button size="sm" variant="ghost" asChild className="hidden h-9 text-xs lg:inline-flex">
             <Link to={`/${currentTenant.slug}`} target="_blank" rel="noreferrer">
               <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
               Ver agendamento
@@ -147,7 +157,7 @@ export const AdminHeader = ({
           </Button>
 
           {!demoMode && user?.isMaster && (
-            <Button size="sm" variant="ghost" asChild className="h-9 text-xs text-admin-accent">
+            <Button size="sm" variant="ghost" asChild className="hidden h-9 text-xs text-admin-accent xl:inline-flex">
               <Link to="/master">
                 <Crown className="mr-1.5 h-3.5 w-3.5" />
                 Painel Master
@@ -156,26 +166,31 @@ export const AdminHeader = ({
           )}
 
           {demoMode ? (
-            <Button size="sm" variant="ghost" asChild className="h-9 text-xs text-admin-muted">
+            <Button size="sm" variant="ghost" asChild className="hidden h-9 text-xs text-admin-muted xl:inline-flex">
               <Link to="/">Sair da demonstração</Link>
             </Button>
           ) : (
-            <Button size="sm" variant="ghost" onClick={onLogout} className="h-9 text-xs text-admin-muted hover:text-destructive" title="Sair da conta" aria-label="Sair da conta">
+            <Button
+              size="icon"
+              variant="ghost"
+              onClick={onLogout}
+              className="hidden h-9 w-9 text-admin-muted hover:text-destructive md:inline-flex"
+              title="Sair da conta"
+              aria-label="Sair da conta"
+            >
               <LogOut className="h-4 w-4" />
             </Button>
           )}
-        </div>
 
-        <div className="ml-auto md:hidden">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button size="icon" variant="ghost" className="h-10 w-10" aria-label="Abrir menu do painel">
+              <Button size="icon" variant="ghost" className="h-10 w-10 xl:hidden" aria-label="Abrir menu do painel" title="Mais ações">
                 <MoreVertical className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-64">
               <div className="px-2 py-2">
-                {statusBadge}
+                <div className="md:hidden">{statusBadge}</div>
                 {user && (
                   <p className="mt-2 flex items-center gap-1.5 text-xs text-admin-muted">
                     <UserRound className="h-3.5 w-3.5" />
@@ -188,7 +203,7 @@ export const AdminHeader = ({
                 {theme === 'dark' ? <Sun className="mr-2 h-4 w-4" /> : <Moon className="mr-2 h-4 w-4" />}
                 {theme === 'dark' ? 'Tema claro' : 'Tema escuro'}
               </DropdownMenuItem>
-              <DropdownMenuItem asChild>
+              <DropdownMenuItem asChild className="md:hidden">
                 <Link to={`/${currentTenant.slug}`} target="_blank" rel="noreferrer">
                   <ExternalLink className="mr-2 h-4 w-4" />
                   Ver agendamento
@@ -210,7 +225,7 @@ export const AdminHeader = ({
                 </Link>
               </DropdownMenuItem>
               {!demoMode && (
-                <DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={onLogout}>
+                <DropdownMenuItem className="text-destructive focus:text-destructive md:hidden" onSelect={onLogout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   Sair da conta
                 </DropdownMenuItem>
