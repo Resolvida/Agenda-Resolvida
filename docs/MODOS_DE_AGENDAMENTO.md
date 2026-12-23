@@ -15,11 +15,11 @@ grade de horários, almoço ou agendamento multi-dia.
 
 - A capacidade do serviço (`vagas`) vale por dia. Exemplo: `vagas = 1` permite
   um cliente naquele dia; `vagas = 3` permite três.
-- No banco, o agendamento é gravado com `time = '00:00'` como sentinela de
-  "dia inteiro" (a coluna continua `NOT NULL`).
-- A consulta `get_tenant_day_availability` devolve as vagas restantes da data.
+- No banco, o agendamento é marcado com `all_day = true` (sem sentinela `00:00`).
+- `GET /api/v1/public/:slug/availability` devolve as vagas restantes da data.
+- A capacidade é validada na API sob lock por (tenant, data), não por constraint.
 - O link público mostra "vagas disponíveis" em vez de horários.
-- O WhatsApp e o painel exibem "dia inteiro" em vez de `00:00`.
+- O WhatsApp e o painel exibem "dia inteiro".
 
 ## Onde escolher
 

@@ -1,21 +1,12 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Nome do Worker criado em Workers & Pages.
-  // Se o seu projeto tiver outro nome no dashboard, troque aqui pelo mesmo nome.
-  "name": "agenda-09-11",
-  "main": "workers/billing-cron.ts",
+  // Deve ser IGUAL ao nome do Worker em Workers & Pages (senão o Workers Builds falha).
+  "name": "agenda-resolvida",
   "compatibility_date": "2026-11-18",
-  "observability": {
-    "enabled": true
-  },
+  "observability": { "enabled": true },
+  // Só o front (SPA). A API (apps/api) roda em outro host Node; o cron de billing é da API.
   "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    // SPA: qualquer rota que não exista em ./dist cai no index.html (sem 404)
+    "directory": "./apps/web/dist",
     "not_found_handling": "single-page-application"
-  },
-  // Rotina de faturamento: 08:00 e 20:00 (UTC) todos os dias.
-  "triggers": {
-    "crons": ["0 8,20 * * *"]
   }
 }

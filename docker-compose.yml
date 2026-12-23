@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: agenda-postgres
+    environment:
+      POSTGRES_USER: agenda
+      POSTGRES_PASSWORD: agenda
+      POSTGRES_DB: agenda
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - agenda_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agenda -d agenda"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # E-mails de dev (verificação/reset) aparecem em http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: agenda-mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  agenda_pgdata:
