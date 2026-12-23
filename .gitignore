@@ -33,3 +33,12 @@ supabase/.temp
 *.njsproj
 *.sln
 *.sw?
+
+# Monorepo
+apps/*/dist
+apps/api/uploads
+.claude-flow/
+.swarm/
+.env.*
+!.env.example
+!apps/*/.env.example
