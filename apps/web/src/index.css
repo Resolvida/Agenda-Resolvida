@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
+
+@layer base {
+  :root {
+    /* Design tokens da landing — Editorial Premium */
+    --lp-charcoal: 23 23 20; /* #171714 */
+    --lp-graphite: 37 35 31; /* #25231F */
+    --lp-surface: 48 45 39; /* #302D27 */
+    --lp-champagne: 208 177 124; /* #D0B17C */
+    --lp-champagne-ink: 115 90 49; /* #735A31 — acento com contraste no claro */
+    --lp-offwhite: 240 237 229; /* #F0EDE5 */
+    --lp-muted: 169 164 154; /* #A9A49A */
+    --lp-line: 57 54 47; /* #39362F */
+    --lp-paper: 233 228 217; /* #E9E4D9 */
+
+    --background: 0 0% 100%;
+    --foreground: 40 15% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 40 15% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 40 15% 15%;
+    --primary: 43 74% 49%;
+    --primary-foreground: 40 15% 15%;
+    --primary-ink: 42 74% 30%;
+    --secondary: 40 20% 96%;
+    --secondary-foreground: 40 15% 15%;
+    --muted: 40 20% 96%;
+    --muted-foreground: 40 10% 38%;
+    --accent: 43 74% 49%;
+    --accent-foreground: 40 15% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 20% 90%;
+    --input: 40 20% 90%;
+    --ring: 43 74% 49%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 40 15% 15%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 40 15% 15%;
+    --sidebar-accent: 40 20% 96%;
+    --sidebar-accent-foreground: 40 15% 15%;
+    --sidebar-border: 40 20% 90%;
+    --sidebar-ring: 43 74% 49%;
+  }
+
+  /* Painel administrativo — tema claro é o padrão; escuro via data-theme */
+  .admin-shell {
+    --admin-bg: 249 247 243;
+    --admin-panel: 255 255 255;
+    --admin-soft: 245 242 236;
+    --admin-text: 31 29 25;
+    --admin-muted: 99 94 85;
+    --admin-line: 224 218 208;
+    --admin-accent: 122 94 50;
+    color-scheme: light;
+
+    /* Alinha os componentes shadcn ao mesmo neutro quente do painel. */
+    --background: 40 24% 97%;
+    --foreground: 38 12% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 38 12% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 38 12% 12%;
+    --primary: 35 42% 34%;
+    --primary-foreground: 0 0% 100%;
+    --primary-ink: 35 42% 30%;
+    --secondary: 40 20% 95%;
+    --secondary-foreground: 38 12% 16%;
+    --muted: 40 20% 95%;
+    --muted-foreground: 38 8% 38%;
+    --accent: 38 30% 93%;
+    --accent-foreground: 35 42% 26%;
+    --border: 38 18% 89%;
+    --input: 38 18% 86%;
+    --ring: 35 42% 34%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .admin-shell[data-theme='dark'] {
+    --admin-bg: 20 20 18;
+    --admin-panel: 28 27 24;
+    --admin-soft: 38 36 32;
+    --admin-text: 240 237 229;
+    --admin-muted: 165 160 150;
+    --admin-line: 240 237 229;
+    --admin-accent: 208 177 124;
+    color-scheme: dark;
+
+    --background: 40 10% 8%;
+    --foreground: 40 20% 94%;
+    --card: 40 8% 11%;
+    --card-foreground: 40 20% 94%;
+    --popover: 40 8% 11%;
+    --popover-foreground: 40 20% 94%;
+    --primary: 38 45% 65%;
+    --primary-foreground: 35 30% 12%;
+    --primary-ink: 38 45% 72%;
+    --secondary: 38 8% 17%;
+    --secondary-foreground: 40 20% 94%;
+    --muted: 38 8% 17%;
+    --muted-foreground: 40 8% 62%;
+    --accent: 38 10% 19%;
+    --accent-foreground: 40 20% 94%;
+    --border: 38 8% 20%;
+    --input: 38 8% 22%;
+    --ring: 38 45% 65%;
+  }
+
+  .dark {
+    --background: 40 15% 10%;
+    --foreground: 0 0% 98%;
+    --card: 40 15% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 40 15% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 43 74% 49%;
+    --primary-foreground: 40 15% 15%;
+    --primary-ink: 43 74% 65%;
+    --secondary: 40 15% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 40 15% 18%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 43 74% 49%;
+    --accent-foreground: 40 15% 15%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 15% 20%;
+    --input: 40 15% 20%;
+    --ring: 43 74% 49%;
+    --sidebar-background: 40 15% 10%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 43 74% 49%;
+    --sidebar-primary-foreground: 40 15% 15%;
+    --sidebar-accent: 40 15% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 40 15% 20%;
+    --sidebar-ring: 43 74% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Títulos e textos longos quebram de forma mais equilibrada. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Remove o atraso de toque em botões e links no mobile. */
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Landing page — escopo próprio para não alterar painéis e telas internas */
+.landing {
+  @apply bg-lp-offwhite font-body text-lp-charcoal antialiased;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.landing .font-display {
+  font-family: 'Sora', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.landing section[id],
+.landing footer[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.landing ::selection {
+  background-color: #d0b17c;
+  color: #171714;
+}
+
+.landing .lp-underline {
+  background-image: linear-gradient(transparent 74%, rgba(208, 177, 124, 0.35) 74%);
+  background-repeat: no-repeat;
+}
+
+.landing .lp-scrollbar-none {
+  scrollbar-width: none;
+}
+
+.landing .lp-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Faixa de revelação suave — sem texturas ou ruído decorativo. */
+.landing .lp-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing .lp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.landing .lp-hero-in {
+  animation: lp-hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.landing .lp-hero-in-late {
+  animation: lp-hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+@keyframes lp-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .landing .lp-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
