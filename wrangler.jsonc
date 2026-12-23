@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Deve ser IGUAL ao nome do Worker em Workers & Pages (senão o Workers Builds falha).
+  "name": "agenda-resolvida",
+  "compatibility_date": "2026-11-18",
+  "observability": { "enabled": true },
+  // Só o front (SPA). A API (apps/api) roda em outro host Node; o cron de billing é da API.
+  "assets": {
+    "directory": "./apps/web/dist",
+    "not_found_handling": "single-page-application"
+  }
+}
