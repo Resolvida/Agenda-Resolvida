@@ -39,6 +39,6 @@ apps/*/dist
 apps/api/uploads
 .claude-flow/
 .swarm/
-.env.*
+#.env.*
 !.env.example
 !apps/*/.env.example
